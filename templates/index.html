@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <form method="get" class="d-grid gap-2">
+          <input class="form-control" name="q" placeholder="Поиск" value="{{ q }}">
+          <input class="form-control" name="city" placeholder="Город" value="{{ city }}">
+          <select class="form-select" name="cat">
+            <option value="0">Категория</option>
+            {% for c in cats %}
+              <option value="{{c.id}}" {% if cat==c.id %}selected{% endif %}>{{c.title}}</option>
+            {% endfor %}
+          </select>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="free" value="1" id="free" {% if free=="1" %}checked{% endif %}>
+            <label class="form-check-label" for="free">Только бесплатные</label>
+          </div>
+          <input class="form-control" name="age" placeholder="Возраст (например 16)" value="{{ age }}">
+          <input class="form-control" name="from" placeholder="С (YYYY-MM-DD)" value="{{ date_from }}">
+          <input class="form-control" name="to" placeholder="По (YYYY-MM-DD)" value="{{ date_to }}">
+          <button class="btn btn-primary">Применить</button>
+        </form>
+      </div>
+    </div>
+
+    {% if current_user.is_authenticated and reminders %}
+      <div class="card shadow-sm mt-3">
+        <div class="card-body">
+          <div class="fw-semibold mb-2">Напоминания (24 часа)</div>
+          <ul class="list-unstyled mb-0">
+            {% for e in reminders %}
+              <li class="mb-2">
+                <div class="small text-muted">{{ e.starts_at }}</div>
+                <a href="{{ url_for('event_view', event_id=e.id) }}">{{ e.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <div class="h5 mb-0">Актуальные мероприятия</div>
+      <div class="text-muted small">Найдено: {{ cards|length }}</div>
+    </div>
+
+    <div class="row g-3">
+      {% for it in cards %}
+        <div class="col-md-6">
+          <div class="card shadow-sm h-100">
+            {% if it.e.image_url %}
+              <img src="{{ it.e.image_url }}" class="card-img-top" alt="">
+            {% endif %}
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div class="fw-semibold">{{ it.e.title }}</div>
+                <div class="badge text-bg-secondary">{{ it.e.starts_at }}</div>
+              </div>
+              <div class="text-muted small mt-1">{{ it.e.city }} • {{ it.e.address }}</div>
+              <div class="mt-2 small">
+                Рейтинг: {{ it.avg }} ({{ it.cnt }})
+                {% if it.marked %}<span class="ms-2 badge text-bg-success">в моих</span>{% endif %}
+              </div>
+              <a class="btn btn-outline-primary btn-sm mt-2" href="{{ url_for('event_view', event_id=it.e.id) }}">Открыть</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <div class="h5 mb-0">Администрирование</div>
+  <div class="btn-group">
+    <a class="btn btn-outline-primary btn-sm {% if mode=='events' %}active{% endif %}" href="{{ url_for('admin_events') }}">Мероприятия</a>
+    <a class="btn btn-outline-primary btn-sm {% if mode=='cats' %}active{% endif %}" href="{{ url_for('admin_categories') }}">Категории</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin_users') }}">Пользователи</a>
+  </div>
+</div>
+
+{% if mode=='events' %}
+  <div class="mb-2">
+    <a class="btn btn-success btn-sm" href="{{ url_for('admin_event_new') }}">+ Добавить</a>
+  </div>
+  <div class="list-group">
+    {% for e in events %}
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <div class="fw-semibold">{{ e.title }}</div>
+          <div class="text-muted small">{{ e.starts_at }} • {{ e.city }}</div>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin_event_edit', event_id=e.id) }}">Редактировать</a>
+          <form method="post" action="{{ url_for('admin_event_delete', event_id=e.id) }}">
+            <button class="btn btn-outline-danger btn-sm" type="submit">Удалить</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <form method="post" class="d-flex gap-2">
+        <input class="form-control" name="title" placeholder="Новая категория">
+        <button class="btn btn-primary">Добавить</button>
+      </form>
+    </div>
+  </div>
+  <div class="list-group">
+    {% for c in cats %}
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div class="fw-semibold">{{ c.title }}</div>
+        <form method="post" action="{{ url_for('admin_category_delete', cat_id=c.id) }}">
+          <button class="btn btn-outline-danger btn-sm" type="submit">Удалить</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="h5 mb-3">Регистрация</div>
+        <form method="post" class="d-grid gap-2">
+          {{ form.hidden_tag() }}
+          <div>{{ form.email.label }} {{ form.email(class="form-control") }}</div>
+          <div>{{ form.name.label }} {{ form.name(class="form-control") }}</div>
+          <div>{{ form.city.label }} {{ form.city(class="form-control") }}</div>
+          <div>{{ form.interests.label }} {{ form.interests(class="form-control") }}</div>
+          <div>{{ form.password.label }} {{ form.password(class="form-control") }}</div>
+          {{ form.submit(class="btn btn-primary") }}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

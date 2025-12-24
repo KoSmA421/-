@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="h5 mb-3">Профиль</div>
+        <form method="post" class="d-grid gap-2">
+          {{ form.hidden_tag() }}
+          <div>{{ form.name.label }} {{ form.name(class="form-control") }}</div>
+          <div>{{ form.city.label }} {{ form.city(class="form-control") }}</div>
+          <div>{{ form.interests.label }} {{ form.interests(class="form-control") }}</div>
+          <div class="form-check">
+            {{ form.notify_enabled(class="form-check-input", id="ne") }}
+            <label class="form-check-label" for="ne">{{ form.notify_enabled.label.text }}</label>
+          </div>
+          <div>{{ form.notify_mode.label }} {{ form.notify_mode(class="form-select") }}</div>
+          <div>{{ form.notify_frequency.label }} {{ form.notify_frequency(class="form-select") }}</div>
+          {{ form.submit(class="btn btn-primary") }}
+        </form>
+        <div class="small text-muted mt-2">
+          Режим “В приложении” показывает напоминания на главной странице (за 24 часа до события).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

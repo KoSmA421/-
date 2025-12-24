@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <div class="h5 mb-0">Пользователи</div>
+  <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin_events') }}">Назад</a>
+</div>
+
+<div class="list-group">
+  {% for u in users %}
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <div class="fw-semibold">{{ u.name or "—" }} <span class="text-muted">({{ u.email }})</span></div>
+        <div class="small text-muted">Город: {{ u.city or "—" }} • Админ: {{ "да" if u.is_admin else "нет" }}</div>
+      </div>
+      <form method="post" action="{{ url_for('admin_user_toggle', user_id=u.id) }}">
+        <button class="btn btn-outline-danger btn-sm" type="submit">Сбросить доступ</button>
+      </form>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

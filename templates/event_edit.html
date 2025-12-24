@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="h5 mb-3">{{ title }}</div>
+        <form method="post" class="d-grid gap-2">
+          {{ form.hidden_tag() }}
+          <div>{{ form.title.label }} {{ form.title(class="form-control") }}</div>
+          <div>{{ form.description.label }} {{ form.description(class="form-control", rows="5") }}</div>
+          <div class="row g-2">
+            <div class="col-md-6">{{ form.city.label }} {{ form.city(class="form-control") }}</div>
+            <div class="col-md-6">{{ form.address.label }} {{ form.address(class="form-control") }}</div>
+          </div>
+          <div class="row g-2">
+            <div class="col-md-6">{{ form.organizer.label }} {{ form.organizer(class="form-control") }}</div>
+            <div class="col-md-6">{{ form.starts_at.label }} {{ form.starts_at(class="form-control") }}</div>
+          </div>
+          <div class="row g-2">
+            <div class="col-md-6">{{ form.category_id.label }} {{ form.category_id(class="form-select") }}</div>
+            <div class="col-md-3">{{ form.age_limit.label }} {{ form.age_limit(class="form-control") }}</div>
+            <div class="col-md-3 d-flex align-items-end">
+              <div class="form-check">
+                {{ form.is_free(class="form-check-input", id="free2") }}
+                <label class="form-check-label" for="free2">{{ form.is_free.label.text }}</label>
+              </div>
+            </div>
+          </div>
+          <div>{{ form.price.label }} {{ form.price(class="form-control") }}</div>
+          <div>{{ form.ticket_url.label }} {{ form.ticket_url(class="form-control") }}</div>
+          <div>{{ form.image_url.label }} {{ form.image_url(class="form-control") }}</div>
+          <div>{{ form.video_url.label }} {{ form.video_url(class="form-control") }}</div>
+          {{ form.submit(class="btn btn-primary") }}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
